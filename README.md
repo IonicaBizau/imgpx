@@ -54,15 +54,21 @@ imgpx(`${__dirname}/octocat.png`, (err, pixels) => {
 //     ...
 //     PixelClass { r: 0, g: 0, b: 0, a: 0 } ],
 //   ... ]
+
+// Promise usage (when no callback is provided)
+imgpx(`${__dirname}/octocat.png`).then(pixels => {
+    console.log(pixels.length);
+}).catch(console.error);
 ```
 
 ## :memo: Documentation
 
-### `imgpx(source, options, callback)`
+### `imgpx(source, options, callback)` <sup><small><kbd>function</kbd></small></sup>
 
 #### Params
 - **String|Buffer|Lwip** `source`: The image url/path/buffer or the lwip object itself.
 - **Object** `options`: An object containing:
+
  - `image_type` (String): An optional field representing the image type (default: taken from the url/path).
  - `resize` (Array): An array of two numbers (`[width, height]`) used to resize the image. If not provided, the image will not be resized.
 - **Function** `callback`: The callback function. If not provided, a promise is returned.
