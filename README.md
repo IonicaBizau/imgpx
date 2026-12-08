@@ -65,7 +65,10 @@ imgpx(`${__dirname}/octocat.png`, (err, pixels) => {
 - **Object** `options`: An object containing:
  - `image_type` (String): An optional field representing the image type (default: taken from the url/path).
  - `resize` (Array): An array of two numbers (`[width, height]`) used to resize the image. If not provided, the image will not be resized.
-- **Function** `callback`: The callback function.
+- **Function** `callback`: The callback function. If not provided, a promise is returned.
+
+#### Return
+- **Promise|undefined** A promise resolving with the pixels matrix, when no callback is provided.
 
 ## :question: Get Help
 

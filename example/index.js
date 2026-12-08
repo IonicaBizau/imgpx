@@ -31,3 +31,8 @@ imgpx(`${__dirname}/octocat.png`, (err, pixels) => {
 //     ...
 //     PixelClass { r: 0, g: 0, b: 0, a: 0 } ],
 //   ... ]
+
+// Promise usage (when no callback is provided)
+imgpx(`${__dirname}/octocat.png`).then(pixels => {
+    console.log(pixels.length);
+}).catch(console.error);
